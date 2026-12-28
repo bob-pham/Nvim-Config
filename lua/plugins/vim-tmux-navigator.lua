@@ -1,2 +1,1 @@
-return { 'christoomey/vim-tmux-navigator', lazy = false }
-
+require('loader').load 'vim-tmux-navigator'

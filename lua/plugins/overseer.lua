@@ -1,6 +1,2 @@
-return {
-  'stevearc/overseer.nvim',
-  opts = {},
-  dependencies = { 'stevearc/dressing.nvim' },
-  -- require('overseer').setup()
-}
+require('loader').load('dressing.nvim', 'overseer.nvim')
+require('overseer').setup {}

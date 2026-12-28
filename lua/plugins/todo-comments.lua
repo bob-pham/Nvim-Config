@@ -1,2 +1,4 @@
-return { 'folke/todo-comments.nvim', event = 'VimEnter', dependencies = { 'nvim-lua/plenary.nvim' }, opts = { signs = false } }
-
+require('loader').on_event('VimEnter', function()
+  require('loader').load('plenary.nvim', 'todo-comments.nvim')
+  require('todo-comments').setup { signs = false }
+end)

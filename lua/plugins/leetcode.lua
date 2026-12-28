@@ -1,29 +1,16 @@
-return {
-  'kawre/leetcode.nvim',
-  build = ':TSUpdate html',
-  lazy = false,
-  dependencies = {
-    'nvim-telescope/telescope.nvim',
-    'nvim-lua/plenary.nvim', -- required by telescope
-    'MunifTanjim/nui.nvim',
+require('loader').load('plenary.nvim', 'nui.nvim', 'telescope.nvim', 'leetcode.nvim')
 
-    -- optional
-    -- 'nvim-treesitter/nvim-treesitter',
-    -- 'rcarriga/nvim-notify',
-    -- 'nvim-tree/nvim-web-devicons',
+require('leetcode').setup {
+  ---@type lc.storage
+  storage = {
+    home = vim.fn.expand(vim.fn.has 'mac' == 1 and '~/Documents/projects/leetcode' or '~/projects/leetcode'),
+    cache = vim.fn.stdpath 'cache' .. '/leetcode',
+    -- home = vim.fn.stdpath 'data' .. '/leetcode',
+    -- cache = vim.fn.stdpath 'cache' .. '/leetcode',
   },
-  opts = {
-    ---@type lc.storage
-    storage = {
-      home = vim.fn.expand(vim.fn.has 'mac' == 1 and '~/Documents/projects/leetcode' or '~/projects/leetcode'),
-      cache = vim.fn.stdpath 'cache' .. '/leetcode',
-      -- home = vim.fn.stdpath 'data' .. '/leetcode',
-      -- cache = vim.fn.stdpath 'cache' .. '/leetcode',
-    },
-    ---@type boolean
-    logging = false,
+  ---@type boolean
+  logging = false,
 
-    ---@type lc.lang
-    lang = 'python3',
-  },
+  ---@type lc.lang
+  lang = 'python3',
 }

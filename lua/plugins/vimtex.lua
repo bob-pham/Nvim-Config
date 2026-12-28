@@ -1,4 +1,1 @@
-return {
-  'lervag/vimtex',
-}
-
+require('loader').load 'vimtex'

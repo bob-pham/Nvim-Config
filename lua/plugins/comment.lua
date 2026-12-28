@@ -1,5 +1,2 @@
-return {
-  'numToStr/Comment.nvim',
-  opts = {},
-}
-
+require('loader').load 'Comment.nvim'
+require('Comment').setup {}

@@ -1,9 +1,2 @@
-return {
-  'kdheepak/lazygit.nvim',
-  -- optional for floating window border decoration
-  dependencies = {
-    'nvim-lua/plenary.nvim',
-  },
-  lazy = false,
-}
-
+-- plenary is optional, for floating window border decoration
+require('loader').load('plenary.nvim', 'lazygit.nvim')

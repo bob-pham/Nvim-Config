@@ -17,6 +17,8 @@
 vim.g.mapleader = ' ' -- Set <space> as the leader key
 vim.g.maplocalleader = ' '
 
+vim.loader.enable() -- Cache compiled Lua modules for faster startup
+
 vim.opt.mouse = 'a' -- Enable mouse mode
 vim.opt.clipboard = "unnamedplus"
 vim.opt.breakindent = true -- Enable break indent
@@ -82,15 +84,6 @@ require 'mappings.which-key'
 -------------------------------------
 --  See `:help lua-guide-autocommands`
 
--- [[ Install `lazy.nvim` plugin manager ]]
---    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
-local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
-if not vim.loop.fs_stat(lazypath) then
-  local lazyrepo = 'https://github.com/folke/lazy.nvim.git'
-  vim.fn.system { 'git', 'clone', '--filter=blob:none', '--branch=stable', lazyrepo, lazypath }
-end ---@diagnostic disable-next-line: undefined-field
-vim.opt.rtp:prepend(lazypath)
-
 require 'autocmds.general'
 require 'autocmds.no-trailing-comments'
 require 'autocmds.luasnip-fix'
@@ -101,74 +94,49 @@ require 'autocmds.yank-highlight'
 -- [Plugins]
 --
 ------------------------------------
---  To check the current status of your plugins, run
---    :Lazy
---
---  To update plugins you can run
---    :Lazy update
---
-require('lazy').setup({
-  -- lsp and package managers
-  -- require 'plugins.mason',
-  require 'plugins.nvim-lspconfig',
-  require 'plugins.nvim-treesitter',
-  -- git
-  require 'plugins.gitsigns',
-  require 'plugins.lazygit',
-  -- utility
-  require 'plugins.barbar',
-  require 'plugins.nvim-tree',
-  require 'plugins.telescope',
-  require 'plugins.harpoon',
-  require 'plugins.leap',
-  -- terminal
-  require 'plugins.vim-floatterm',
-  require 'plugins.vim-tmux-navigator',
-  -- themes
-  require 'themes.tokyonight',
-  require 'themes.catppuccin',
-  require 'themes.onedark',
-  require 'plugins.alpha',
-  -- fun
-  require 'plugins.leetcode',
-  -- editors
-  require 'plugins.comment',
-  require 'plugins.conform',
-  require 'plugins.debug',
-  require 'plugins.indent_line',
-  require 'plugins.lint',
-  require 'plugins.autopairs',
-  require 'plugins.nvim-ts-autotag',
-  require 'plugins.mini-nvim',
-  require 'plugins.neogen',
-  require 'plugins.nvim-cmp',
-  require 'plugins.todo-comments',
-  require 'plugins.vim-sleuth',
-  require 'plugins.vimtex',
-  require 'plugins.which-key',
-  require 'plugins.ufo',
-  require 'plugins.overseer',
-}, {
-  ui = {
-    -- If you are using a Nerd Font: set icons to an empty table which will use the
-    -- default lazy.nvim defined Nerd Font icons, otherwise define a unicode icons table
-    icons = vim.g.have_nerd_font and {} or {
-      cmd = '⌘',
-      config = '🛠',
-      event = '📅',
-      ft = '📂',
-      init = '⚙',
-      keys = '🗝',
-      plugin = '🔌',
-      runtime = '💻',
-      require = '🌙',
-      source = '📄',
-      start = '🚀',
-      task = '📌',
-      lazy = '💤 ',
-    },
-  },
-})
+--  Plugins are installed by the built-in `vim.pack`, see lua/pack.lua.
+--  Each module below sets up (and decides when to load) one plugin.
+require 'pack'
+
+-- lsp and package managers
+require 'plugins.nvim-lspconfig'
+require 'plugins.nvim-treesitter'
+-- git
+require 'plugins.gitsigns'
+require 'plugins.lazygit'
+-- utility
+require 'plugins.barbar'
+require 'plugins.nvim-tree'
+require 'plugins.telescope'
+require 'plugins.harpoon'
+require 'plugins.leap'
+-- terminal
+require 'plugins.vim-floatterm'
+require 'plugins.vim-tmux-navigator'
+-- themes
+require 'themes.tokyonight'
+require 'themes.catppuccin'
+require 'themes.onedark'
+require 'plugins.alpha'
+-- fun
+require 'plugins.leetcode'
+-- editors
+require 'plugins.comment'
+require 'plugins.conform'
+require 'plugins.debug'
+require 'plugins.indent_line'
+require 'plugins.lint'
+require 'plugins.nvim-ts-autotag'
+require 'plugins.mini-nvim'
+require 'plugins.neogen'
+require 'plugins.nvim-cmp'
+require 'plugins.autopairs'
+require 'plugins.todo-comments'
+require 'plugins.vim-sleuth'
+require 'plugins.vimtex'
+require 'plugins.which-key'
+require 'plugins.ufo'
+require 'plugins.overseer'
 
 ------------------------------------------------
 --
