@@ -74,7 +74,7 @@ return {
       },
       pyright = {},
       rust_analyzer = {},
-      tsserver = {},
+      ts_ls = {},
       css_variables = {},
       tailwindcss = {},
       html = {},
@@ -103,14 +103,12 @@ return {
     })
     require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
-    require('mason-lspconfig').setup {
-      handlers = {
-        function(server_name)
-          local server = servers[server_name] or {}
-          server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-          require('lspconfig')[server_name].setup(server)
-        end,
-      },
-    }
+    for name, config in pairs(servers) do
+      config.capabilities = vim.tbl_deep_extend('force', {}, capabilities, config.capabilities or {})
+      vim.lsp.config(name, config)
+    end
+
+    -- Enables each server once Mason has installed it.
+    require('mason-lspconfig').setup { automatic_enable = vim.tbl_keys(servers) }
   end,
 }

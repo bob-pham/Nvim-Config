@@ -1,24 +1,19 @@
 return {
   'nvim-treesitter/nvim-treesitter',
-  event = { 'BufReadPost', 'BufNewFile' },
-  cmd = { 'TSInstall', 'TSBufEnable', 'TSBufDisable', 'TSModuleInfo' },
+  branch = 'main',
+  lazy = false,
   build = ':TSUpdate',
-  opts = function()
-    local options = {
-      ensure_installed = { 'lua', 'luadoc', 'printf', 'vim', 'vimdoc' },
+  config = function()
+    require('nvim-treesitter').install { 'lua', 'luadoc', 'printf', 'vim', 'vimdoc' }
 
-      highlight = {
-        enable = true,
-        use_languagetree = true,
-      },
-
-      indent = { enable = true },
-    }
-
-    return options
-  end,
-  config = function(_, opts)
-    require('nvim-treesitter.configs').setup(opts)
+    -- Highlight and indent any filetype that has a parser installed.
+    vim.api.nvim_create_autocmd('FileType', {
+      group = vim.api.nvim_create_augroup('treesitter-start', { clear = true }),
+      callback = function(args)
+        if pcall(vim.treesitter.start, args.buf) then
+          vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
+      end,
+    })
   end,
 }
-
